@@ -1,19 +1,26 @@
-from book import Book
-from ebook import EBook
-from library import Library
+class Book:
+    def __init__(self, title, author, copies=1):
+        self.title = title
+        self.author = author
+        self._copies = copies
 
-library = Library("Campus Library")
+    @property
+    def available(self):
+        return self._copies
 
-library.add(Book("Fluent Python", "Luciano Ramalho", 2))
+    def borrow(self):
+        if self._copies > 0:
+            self._copies -= 1
+            return True
+        return False
 
-library.add(
-    Book.from_line("Automate the Boring Stuff;Al Sweigart;1")
-)
+    def give_back(self):
+        self._copies += 1
 
-library.add(EBook("Python Tricks", "Dan Bader", 5))
+    def describe(self):
+        return f"{self.title} by {self.author} ({self.available} available)"
 
-print(library.report())
-
-print(library.find("Python Tricks").loan_days())
-
-print(library.find("Dune"))
+    @classmethod
+    def from_line(cls, line):
+        title, author, copies = line.split(";")
+        return cls(title, author, int(copies))
